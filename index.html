@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>公众号【打怪升级补给站】014号文章对应系统</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* 样式保持不变，与原始代码相同 */
+        :root {
+            --wei-color: #3b82f6;
+            --shu-color: #ef4444;
+            --wu-color: #f59e0b;
+            --qun-color: #8b5cf6;
+            --s10-color: #9c27b0; /* 新增S10特殊战法颜色 */
+            --command-color: #f97316;
+            --active-color: #10b981;
+            --passive-color: #8b5cf6;
+            --pursue-color: #ec4899;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f8fafc;
+            color: #334155;
+            line-height: 1.6;
+            padding: 15px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 20px;
+            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+            color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+        
+        .description {
+            font-size: 14px;
+            opacity: 0.9;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+        
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .form-container {
+            flex: 1;
+            min-width: 0;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        h2 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #1e293b;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+        }
+        
+        h2 i {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+        
+        .categories-wrapper {
+            flex: 1;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .category {
+            margin-bottom: 20px;
+            flex-shrink: 0;
+        }
+        
+        .category-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .category-title {
+            font-size: 16px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex: 1;
+            margin-right: 8px;
+        }
+        
+        .category-title .count {
+            background: rgba(255, 255, 255, 0.25);
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+        
+        .select-all-btn {
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            padding: 6px 12px;
+            borderRadius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            white-space: nowrap;
+            font-size: 12px;
+        }
+        
+        .select-all-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .wei .category-title { background-color: var(--wei-color); }
+        .shu .category-title { background-color: var(--shu-color); }
+        .wu .category-title { background-color: var(--wu-color); }
+        .qun .category-title { background-color: var(--qun-color); }
+        .s10 .category-title { background-color: var(--s10-color); } /* 新增S10特殊战法样式 */
+        .command .category-title { background-color: var(--command-color); }
+        .active .category-title { background-color: var(--active-color); }
+        .passive .category-title { background-color: var(--passive-color); }
+        .pursue .category-title { background-color: var(--pursue-color); }
+        
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 8px;
+            padding: 0 8px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 6px;
+            padding: 6px 10px;
+            background: #f8fafc;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            font-size: 14px;
+        }
+        
+        .checkbox-item:hover {
+            background: #f1f5f9;
+            transform: translateY(-2px);
+        }
+        
+        .checkbox-item input {
+            margin-right: 8px;
+            cursor: pointer;
+            width: 16px;
+            height: 16px;
+        }
+        
+        .checkbox-item label {
+            cursor: pointer;
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 50px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            max-width: 200px;
+        }
+        
+        #submit-btn {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+        }
+        
+        #reset-btn {
+            background: #f1f5f9;
+            color: #64748b;
+            border: 1px solid #e2e8f0;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        button i {
+            margin-right: 6px;
+        }
+        
+        #results {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            display: none;
+            margin-top: 10px;
+        }
+        
+        .result-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .result-header h2 {
+            justify-content: center;
+            border: none;
+            color: #6366f1;
+            font-size: 20px;
+        }
+        
+        .combinations-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .combination-card {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 0;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .combination-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+        
+        .combination-header {
+            padding: 15px;
+            text-align: center;
+            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+            color: white;
+        }
+        
+        .combination-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .combination-name {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .combination-id {
+            background: rgba(255, 255, 255, 0.25);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+        
+        .combination-content {
+            padding: 15px;
+        }
+        
+        .combination-main-image {
+            width: 100%;
+            height: 180px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f1f5f9;
+        }
+        
+        .combination-main-image img {
+            max-width: 100%;
+            max-height: 100%;
+            display: block;
+        }
+        
+        .match-details {
+            background: #f1f5f9;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        
+        .progress-container {
+            margin-bottom: 10px;
+        }
+        
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 13px;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+        
+        .progress-fill.general {
+            background: var(--wei-color);
+        }
+        
+        .progress-fill.tactic {
+            background: var(--active-color);
+        }
+        
+        .match-status {
+            text-align: center;
+            padding: 10px;
+            margin-top: 15px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .matched {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .unmatched {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .alternative-info {
+            margin-top: 10px;
+            padding: 8px;
+            background: #e0f2fe;
+            border-radius: 6px;
+            font-size: 12px;
+            color: #0369a1;
+        }
+ 
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #64748b;
+            font-size: 12px;
+            padding: 20px;
+            border-top: 1px solid #e2e8f0;
+            background-color: #f1f5f9;
+            border-radius: 8px;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .wechat-promotion {
+            margin-top: 10px;
+            padding: 15px;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-radius: 8px;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .wechat-promotion p {
+            margin: 5px 0;
+        }
+
+        .wechat-promotion strong {
+            color: #3b82f6;
+            font-weight: bold;
+        }
+
+        .slogan {
+            font-style: italic;
+            color: #ef4444;
+            font-weight: bold;
+        }
+
+        .source {
+            font-size: 11px;
+            color: #8b5cf6;
+            margin-top: 15px !important;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .wechat-promotion {
+                padding: 10px;
+                font-size: 11px;
+            }
+    
+            .source {
+                font-size: 10px;
+            }
+        }
+
+        
+        /* 移动端优化 */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            header {
+                padding: 15px;
+                margin-bottom: 15px;
+            }
+            
+            h1 {
+                font-size: 20px;
+            }
+            
+            .description {
+                font-size: 13px;
+            }
+            
+            .container {
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .form-container {
+                padding: 15px;
+                min-height: auto;
+            }
+            
+            h2 {
+                font-size: 16px;
+            }
+            
+            .category {
+                margin-bottom: 15px;
+            }
+            
+            .category-title {
+                font-size: 14px;
+                padding: 6px 10px;
+            }
+            
+            .checkbox-group {
+                grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+                gap: 6px;
+                max-height: 180px;
+            }
+            
+            .checkbox-item {
+                padding: 5px 8px;
+                font-size: 13px;
+            }
+            
+            .button-group {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+            
+            button {
+                width: 100%;
+                max-width: none;
+                padding: 10px 15px;
+            }
+            
+            #results {
+                padding: 15px;
+            }
+            
+            .combinations-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .combination-card {
+                padding: 0;
+            }
+            
+            .combination-header {
+                padding: 12px;
+            }
+            
+            .combination-name {
+                font-size: 16px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .checkbox-group {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .category-header {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+            }
+            
+            .select-all-btn {
+                align-self: flex-end;
+                margin-top: 5px;
+            }
+        }
+        
+        /* 滚动条样式 */
+        .checkbox-group::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .checkbox-group::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        .checkbox-group::-webkit-scrollbar-thumb {
+            background: #c5c5c5;
+            border-radius: 10px;
+        }
+        
+        .checkbox-group::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>武将组合匹配查询系统</h1>
+        <p class="description">选择您拥有的武将和战法，系统将自动匹配可组成的队伍组合。武将按势力分类，战法按类型分类，方便快速查找。</p>
+    </header>
+
+    <div class="container">
+        <div class="form-container">
+            <h2><i class="fas fa-users"></i> 武将选择</h2>
+            <div class="categories-wrapper">
+                <div class="category wei">
+                    <div class="category-header">
+                        <div class="category-title">
+                            <span>魏国武将</span>
+                            <span class="count">已选: <span id="wei-count">0</span></span>
+                        </div>
+                        <button class="select-all-btn" data-category="wei">全选/取消</button>
+                    </div>
+                    <div class="checkbox-group" id="wei-generals">
+                        <!-- 魏国武将 -->
+                    </div>
+                </div>
+                
+                <div class="category shu">
+                    <div class="category-header">
+                        <div class="category-title">
+                            <span>蜀国武将</span>
+                            <span class="count">已选: <span id="shu-count">0</span></span>
+                        </div>
+                        <button class="select-all-btn" data-category="shu">全选/取消</button>
+                    </div>
+                    <div class="checkbox-group" id="shu-generals">
+                        <!-- 蜀国武将 -->
+                    </div>
+                </div>
+                
+                <div class="category wu">
+                    <div class="category-header">
+                        <div class="category-title">
+                            <span>吴国武将</span>
+                            <span class="count">已选: <span id="wu-count">0</span></span>
+                        </div>
+                        <button class="select-all-btn" data-category="wu">全选/取消</button>
+                    </div>
+                    <div class="checkbox-group" id="wu-generals">
+                        <!-- 吴国武将 -->
+                    </div>
+                </div>
+                
+                <div class="category qun">
+                    <div class="category-header">
+                        <div class="category-title">
+                            <span>群雄武将</span>
+                            <span class="count">已选: <span id="qun-count">0</span></span>
+                        </div>
+                        <button class="select-all-btn" data-category="qun">全选/取消</button>
+                    </div>
+                    <div class="checkbox-group" id="qun-generals">
+                        <!-- 群雄武将 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="form-container">
+            <h2><i class="fas fa-fire"></i> 战法选择</h2>
+            <div class="categories-wrapper">
+                <!-- 新增S10特殊战法类别 -->
+                <div class="category s10">
+                    <div class="category-header">
+                        <div class="category-title">
+                            <span>S10特殊战法</span>
+                            <span class="count">已选: <span id="s10-count">0</span></span>
+                        </div>
+                        <button class="select-all-btn" data-category="s10">全选/取消</button>
+                    </div>
+                    <div class="checkbox-group" id="s10-tactics">
+                        <!-- S10特殊战法 -->
+                    </div>
+                </div>
+                
+                <div class="category command">
+                    <div class="category-header">
+                        <div class="category-title">
+                            <span>指挥战法</span>
+                            <span class="count">已选: <span id="command-count">0</span></span>
+                        </div>
+                        <button class="select-all-btn" data-category="command">全选/取消</button>
+                    </div>
+                    <div class="checkbox-group" id="command-tactics">
+                        <!-- 指挥战法 -->
+                    </div>
+                </div>
+                
+                <div class="category active">
+                    <div class="category-header">
+                        <div class="category-title">
+                            <span>主动战法</span>
+                            <span class="count">已选: <span id="active-count">0</span></span>
+                        </div>
+                        <button class="select-all-btn" data-category="active">全选/取消</button>
+                    </div>
+                    <div class="checkbox-group" id="active-tactics">
+                        <!-- 主动战法 -->
+                    </div>
+                </div>
+                
+                <div class="category passive">
+                    <div class="category-header">
+                        <div class="category-title">
+                            <span>被动战法</span>
+                            <span class="count">已选: <span id="passive-count">0</span></span>
+                        </div>
+                        <button class="select-all-btn" data-category="passive">全选/取消</button>
+                    </div>
+                    <div class="checkbox-group" id="passive-tactics">
+                        <!-- 被动战法 -->
+                    </div>
+                </div>
+                
+                <div class="category pursue">
+                    <div class="category-header">
+                        <div class="category-title">
+                            <span>追击战法</span>
+                            <span class="count">已选: <span id="pursue-count">0</span></span>
+                        </div>
+                        <button class="select-all-btn" data-category="pursue">全选/取消</button>
+                    </div>
+                    <div class="checkbox-group" id="pursue-tactics">
+                        <!-- 追击战法 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="button-group">
+        <button id="submit-btn"><i class="fas fa-check-circle"></i> 提交查询</button>
+        <button id="reset-btn"><i class="fas fa-redo-alt"></i> 重置选择</button>
+    </div>
+
+    <div id="results">
+        <div class="result-header">
+            <h2><i class="fas fa-clipboard-list"></i> 匹配结果</h2>
+            <p>以下是您可组成的队伍组合：</p>
+        </div>
+        <div class="combinations-list" id="combinations-container">
+            <!-- 组合结果将通过JS动态生成 -->
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p>© 2025 三国谋定天下 - 本服务仅供玩家参考 | 数据更新日期: 2025年9月19日</p>
+            <div class="wechat-promotion">
+                <p>更多最新阵容请关注微信公众号：<strong>【打怪升级补给站】</strong></p>
+                <p class="slogan">我们不研究阵容，我们只是阵容搬运工</p>
+                <p>若需其他大神的阵容，请到公众号留言，小编随时为您安排</p>
+                <p>同盟管理如需定制专属阵容库，通过公众号联系可免费定制</p>
+                <p class="source">本次阵容来源：三国谋定天下官方公众号</p>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <script>
+        // 预设的10种武将组合（使用本地images文件夹中的图片）
+        const combinations = [
+            {
+                id: 1,
+                name: "【S10官方推荐开荒】薪火枪",
+                image: "images/combination-1.jpg",
+                generals: ["姜维", "SP诸葛", "刘备"],
+                tactics: ["胜敌益强", "惩前毖后", "折冲御侮", "空城计", "避其锐气", "金城汤池"],
+                description: "高智力骑兵队伍，擅长谋略输出和防御"
+            },
+            {
+                id: 2,
+                name: "【S10官方推荐开荒】三仙",
+                image: "images/combination-2.jpg",
+                generals: ["左慈", "于吉", "张角"],
+                tactics: ["折冲御侮", "金城汤池", "明其虚实", "料事如神", "经天纬地", "奇门遁甲"],
+                description: "高武力枪兵队伍，拥有强大的物理输出和控制能力"
+            },
+            {
+                id: 3,
+                name: "【S10官方推荐开荒】左田宁",
+                image: "images/combination-3.jpg",
+                generals: ["左慈", "田丰", "张宁"],
+                tactics: ["折冲御侮", "金城汤池", "运筹帷幄", "料事如神", "明其虚实", "黄天惑心"],
+                description: "均衡型弓兵队伍，兼具输出和辅助能力"
+            },
+            {
+                id: 4,
+                name: "【S10官方推荐开荒】左蔡宁",
+                image: "images/combination-4.jpg",
+                generals: ["左慈", "蔡文姬", "张宁"],
+                tactics: ["折冲御侮", "金城汤池", "运筹帷幄", "料事如神", "明其虚实", "黄天惑心"],
+                description: "高机动骑兵队伍，拥有强大的爆发力和控制能力"
+            },
+            {
+                id: 5,
+                name: "【S10官方推荐开荒】袁蔡董",
+                image: "images/combination-5.jpg",
+                generals: ["袁绍", "蔡文姬", "董卓"],
+                tactics: ["折冲御侮", "金城汤池", "指点乾坤", "料事如神", "胜敌益强", "锐不可当"],
+                description: "高爆发混编队伍，擅长快速击破敌方核心"
+            }
+        ];
+
+        // 武将分类
+        const generalCategories = {
+            wei: ['曹操', '曹纯', '曹洪', '曹丕', '曹仁', '曹真', '陈琳', '程昱', '邓艾', '典韦', '郭淮', '郭嘉', '贾诩', '乐进', '刘晔', '司马懿', '王朗', '王异', '文聘', '夏侯惇', '夏侯渊', '徐晃', '许褚', '荀攸', '荀彧', '杨修', '于禁', '臧霸', '张春华', '张郃', '张辽', '甄洛', '钟繇'],
+            shu: ['SP诸葛', '法正', '甘夫人', '关平', '关银屏', '关羽', '黄月英', '黄忠', '简雍', '姜维', '刘备', '马超', '马良', '马谡', '马云禄', '糜竺', '庞统', '沙摩柯', '徐庶', '张飞', '赵云', '周仓', '诸葛亮'],
+            wu: ['步练师', '陈武', '程普', '大乔', '丁奉', '董袭', '甘宁', '韩当', '黄盖', '蒋钦', '凌统', '鲁肃', '陆逊', '吕蒙', '潘璋', '孙策', '孙坚', '孙权', '孙尚香', '太史慈', '小乔', '徐盛', '张昭', '周泰', '周瑜'],
+            qun: ['蔡文姬', '陈宫', '貂蝉', '董卓', '高顺', '公孙瓒', '郭图', '华佗', '华雄', '皇甫嵩', '皇甫嵩紫', '孔融', '李儒', '刘表', '卢植', '吕布', '马腾', '庞德', '田丰', '文丑', '颜良', '于吉', '袁绍', '袁术', '张宝', '张角', '张梁', '张曼成', '张宁', '朱儁', '邹氏', '左慈']
+        };
+
+        // 战法分类 - 调整顺序为S10特殊、指挥、主动、被动、追击
+        const tacticCategories = {
+            s10: ['群刃争锋', '吴焰焚天', '魏武挥鞭'], // 新增S10特殊战法
+            command: ['百战不殆', '避其锐气', '步步为营', '惩前毖后', '挫锐折锋', '断敌粮道', '固若金汤', '激励', '金城汤池', '开智', '空城计', '狂风大作', '披坚执锐', '奇正相生', '潜龙在渊', '任人择势', '上兵伐谋', '舍生取义', '同舟共济', '文治武功', '蓄势待发', '折冲御侮', '铸甲销戈'],
+            active: ['趁火打劫', '冲锐巧变', '筹划良策', '出击', '出其不意', '洞若观火', '断戈夺锋', '风卷残云', '伏兵四起', '黄天惑心', '火羽', '疾行侧击', '坚壁清野', '坚如磐石', '揭竿而起', '经天纬地', '决水破敌', '克敌如风', '料事如神', '烈火焚营', '烈火张天', '明其虚实', '谋智', '破军袭敌', '破阵驰围', '奇门遁甲', '巧利天灾', '青囊急救', '清风驱疾', '屈人之兵', '任人唯贤', '上智为间', '神略制变', '十面埋伏', '势如破竹', '束手无策', '水淹七军', '谈心', '威名显赫', '文武双全', '无难之志', '五雷轰顶', '一计决胜', '迎敌', '咏歌尝酒', '御敌临前', '运筹帷幄', '斩将夺旗', '战八方', '知人善任', '指点乾坤'],
+            passive: ['摧坚克难', '殿后', '横征暴敛', '计逐穷寇', '来好息师', '临危烈勇', '强袭', '穷追不舍', '如沐春风', '如有神助', '锐不可当', '缮甲厉兵', '胜敌益强', '谈笑诛心', '韬光养晦', '万夫莫当', '王佐之才', '忘私相助', '洗筋伐髓', '骁勇之姿', '以静制动', '以战养战', '勇冠三军', '勇武', '运智铺谋'],
+            pursue: ['兵贵神速', '乘间投隙', '乘虚而入', '攻其不备', '横扫千军', '虎步连环', '计袭粮仓', '临阵突袭', '乱敌方阵', '谋而后动', '破阵', '奇计迭出', '千里突袭', '轻装驰援', '三军夺气', '射马', '射人', '铁骑横冲', '万军辟易', '文韬武略', '夜袭', '辕门射戟', '智破千军', '重击']
+        };
+
+        // 初始化页面
+        document.addEventListener('DOMContentLoaded', function() {
+            // 生成武将复选框
+            for (const category in generalCategories) {
+                const container = document.getElementById(`${category}-generals`);
+                generalCategories[category].forEach(general => {
+                    const checkboxItem = document.createElement('div');
+                    checkboxItem.className = 'checkbox-item';
+                    checkboxItem.innerHTML = `
+                        <input type="checkbox" id="general-${general}" name="generals" value="${general}" data-category="${category}">
+                        <label for="general-${general}">${general}</label>
+                    `;
+                    container.appendChild(checkboxItem);
+                });
+            }
+
+            // 生成战法复选框 - 按新顺序生成
+            for (const category in tacticCategories) {
+                const container = document.getElementById(`${category}-tactics`);
+                tacticCategories[category].forEach(tactic => {
+                    const checkboxItem = document.createElement('div');
+                    checkboxItem.className = 'checkbox-item';
+                    checkboxItem.innerHTML = `
+                        <input type="checkbox" id="tactic-${tactic}" name="tactics" value="${tactic}" data-category="${category}">
+                        <label for="tactic-${tactic}">${tactic}</label>
+                    `;
+                    container.appendChild(checkboxItem);
+                });
+            }
+
+            // 添加事件监听器更新计数
+            document.querySelectorAll('input[name="generals"]').forEach(checkbox => {
+                checkbox.addEventListener('change', updateSelectionCount);
+            });
+            
+            document.querySelectorAll('input[name="tactics"]').forEach(checkbox => {
+                checkbox.addEventListener('change', updateSelectionCount);
+            });
+
+            // 全选按钮事件
+            document.querySelectorAll('.select-all-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const category = this.getAttribute('data-category');
+                    const checkboxes = document.querySelectorAll(`input[data-category="${category}"]`);
+                    const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+                    
+                    checkboxes.forEach(cb => {
+                        cb.checked = !allChecked;
+                    });
+                    
+                    updateSelectionCount();
+                });
+            });
+
+            // 提交按钮事件
+            document.getElementById('submit-btn').addEventListener('click', function() {
+                const selectedGenerals = Array.from(document.querySelectorAll('input[name="generals"]:checked')).map(cb => cb.value);
+                const selectedTactics = Array.from(document.querySelectorAll('input[name="tactics"]:checked')).map(cb => cb.value);
+                
+                if (selectedGenerals.length === 0 && selectedTactics.length === 0) {
+                    alert('请至少选择一个武将或战法');
+                    return;
+                }
+                
+                const matchedCombinations = findMatchingCombinations(selectedGenerals, selectedTactics);
+                displayResults(matchedCombinations);
+            });
+
+            // 重置按钮事件
+            document.getElementById('reset-btn').addEventListener('click', function() {
+                document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+                document.getElementById('results').style.display = 'none';
+                updateSelectionCount();
+            });
+            
+            // 初始化计数
+            updateSelectionCount();
+        });
+
+        // 更新选择计数
+        function updateSelectionCount() {
+            // 更新武将计数
+            for (const category in generalCategories) {
+                const count = document.querySelectorAll(`input[name="generals"]:checked[data-category="${category}"]`).length;
+                document.getElementById(`${category}-count`).textContent = count;
+            }
+            
+            // 更新战法计数
+            for (const category in tacticCategories) {
+                const count = document.querySelectorAll(`input[name="tactics"]:checked[data-category="${category}"]`).length;
+                document.getElementById(`${category}-count`).textContent = count;
+            }
+        }
+
+        // 查找匹配的组合
+        function findMatchingCombinations(selectedGenerals, selectedTactics) {
+            return combinations.map(comb => {
+                // 检查是否拥有所有武将
+                const hasAllGenerals = comb.generals.every(general => selectedGenerals.includes(general));
+                
+                // 检查战法匹配情况，考虑替代战法
+                let tacticMatchDetails = {
+                    requiredCount: comb.tactics.length,
+                    matchedCount: 0,
+                    alternativeUsed: []
+                };
+                
+                // 检查每个战法是否匹配
+                comb.tactics.forEach(tactic => {
+                    if (selectedTactics.includes(tactic)) {
+                        tacticMatchDetails.matchedCount++;
+                    } else {
+                        // 检查是否有替代战法
+                        if (comb.alternativeTactics) {
+                            const alternativeGroup = comb.alternativeTactics.find(alt => alt.original === tactic);
+                            if (alternativeGroup) {
+                                // 检查是否有替代战法被选中
+                                const matchedAlternative = alternativeGroup.alternatives.find(alt => selectedTactics.includes(alt));
+                                if (matchedAlternative) {
+                                    tacticMatchDetails.matchedCount++;
+                                    tacticMatchDetails.alternativeUsed.push({
+                                        original: tactic,
+                                        used: matchedAlternative
+                                    });
+                                }
+                            }
+                        }
+                    }
+                });
+                
+                // 计算匹配度
+                const tacticMatchPercent = tacticMatchDetails.requiredCount > 0 ? 
+                    tacticMatchDetails.matchedCount / tacticMatchDetails.requiredCount : 1;
+                
+                // 检查是否完全匹配战法
+                const hasAllTactics = tacticMatchDetails.matchedCount === tacticMatchDetails.requiredCount;
+                
+                // 计算武将匹配度
+                const generalMatchCount = comb.generals.filter(g => selectedGenerals.includes(g)).length;
+                const generalMatchPercent = generalMatchCount / comb.generals.length;
+                
+                // 总体匹配度
+                const totalMatchPercent = (generalMatchCount + tacticMatchDetails.matchedCount) / 
+                                         (comb.generals.length + comb.tactics.length);
+                
+                return {
+                    ...comb,
+                    matched: hasAllGenerals && hasAllTactics,
+                    matchPercent: totalMatchPercent,
+                    generalMatchCount,
+                    tacticMatchCount: tacticMatchDetails.matchedCount,
+                    generalMatchPercent,
+                    tacticMatchPercent,
+                    alternativeUsed: tacticMatchDetails.alternativeUsed
+                };
+            }).sort((a, b) => {
+                // 完全匹配的排在前面，然后按匹配度排序
+                if (a.matched && !b.matched) return -1;
+                if (!a.matched && b.matched) return 1;
+                return b.matchPercent - a.matchPercent;
+            });
+        }
+
+        // 显示匹配结果
+        function displayResults(matchedCombinations) {
+            const container = document.getElementById('combinations-container');
+            container.innerHTML = '';
+            
+            if (matchedCombinations.length === 0) {
+                container.innerHTML = '<p class="match-status unmatched">很抱歉，没有找到匹配的组合</p>';
+            } else {
+                matchedCombinations.forEach(comb => {
+                    const card = document.createElement('div');
+                    card.className = 'combination-card';
+                    
+                    // 构建替代战法信息HTML
+                    let alternativeHtml = '';
+                    if (comb.alternativeUsed && comb.alternativeUsed.length > 0) {
+                        alternativeHtml = '<div class="alternative-info">替代战法: ';
+                        alternativeHtml += comb.alternativeUsed.map(alt => 
+                            `${alt.used} → ${alt.original}`
+                        ).join(', ');
+                        alternativeHtml += '</div>';
+                    }
+                    
+                    card.innerHTML = `
+                        <div class="combination-header">
+                            <div class="combination-info">
+                                <div class="combination-name">${comb.name}</div>
+                                <span class="combination-id">组合 #${comb.id}</span>
+                            </div>
+                        </div>
+                        <div class="combination-content">
+                            <div class="combination-main-image">
+                                <img src="${comb.image}" alt="${comb.name}" onerror="this.src='data:image/svg+xml;charset=utf-8,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 width%3D%22300%22 height%3D%22180%22%3E%3Crect fill%3D%22%23f1f5f9%22 width%3D%22300%22 height%3D%22180%22%2F%3E%3Ctext fill%3D%22%2364748b%22 font-family%3D%22sans-serif%22 font-size%3D%2218%22 x%3D%2250%25%22 y%3D%2250%25%22 text-anchor%3D%22middle%22 dominant-baseline%3D%22middle%22%3E图片加载失败%3C%2Ftext%3E%3C%2Fsvg%3E'">
+                            </div>
+                            <div class="match-details">
+                                <div class="progress-container">
+                                    <div class="progress-label">
+                                        <span>武将匹配度</span>
+                                        <span>${comb.generalMatchCount}/${comb.generals.length} (${Math.round(comb.generalMatchPercent * 100)}%)</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill general" style="width: ${comb.generalMatchPercent * 100}%"></div>
+                                    </div>
+                                </div>
+                                <div class="progress-container">
+                                    <div class="progress-label">
+                                        <span>战法匹配度</span>
+                                        <span>${comb.tacticMatchCount}/${comb.tactics.length} (${Math.round(comb.tacticMatchPercent * 100)}%)</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill tactic" style="width: ${comb.tacticMatchPercent * 100}%"></div>
+                                    </div>
+                                </div>
+                                ${alternativeHtml}
+                            </div>
+                            <div class="match-status ${comb.matched ? 'matched' : 'unmatched'}">
+                                ${comb.matched ? 
+                                    '✅ 您已拥有组成此队伍的所有武将和战法' : 
+                                    `总体匹配度: ${Math.round(comb.matchPercent * 100)}%`}
+                            </div>
+                        </div>
+                    `;
+                    
+                    container.appendChild(card);
+                });
+            }
+            
+            document.getElementById('results').style.display = 'block';
+            // 平滑滚动到结果区域
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
